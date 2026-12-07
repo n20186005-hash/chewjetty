@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { heritageMap, nearbyCopy, nearbyPath, places, tourismMap, type NearbyPlace } from '@/data/nearby';
+import { approach, detailCopy, guideFaq, guides, heritageManager, localManagers } from '@/data/nearby-guide';
 import { nearbyPhotos } from '@/data/nearby-photos';
 import { reviewSnapshots, venueFees, venueHours, venueSites } from '@/data/nearby-visiting';
 import { getLocalizedPath, type Lang } from '@/i18n/ui';
@@ -8,11 +9,18 @@ import { getLocalizedPath, type Lang } from '@/i18n/ui';
 const { lang, place } = Astro.props as { lang: Lang; place: NearbyPlace };
 const copy = nearbyCopy[lang];
 const name = place.name[lang];
+const detail = detailCopy[lang];
+const guide = guides[place.slug];
+const history = guide.history[lang];
+const visit = guide.tips[lang];
+const walking = approach[guide.area][lang];
+const manager = localManagers[place.slug];
+const operator = manager?.name ?? place.operator;
+const aboutTitle = lang === 'zh' ? detail.about + name : detail.about + ' ' + name;
 const paidVenue = ['museum', 'clan'].includes(place.kind);
 const worship = place.kind === 'worship';
 const hours = venueHours(place.slug, lang) ?? (paidVenue ? copy.museumTime : worship ? copy.worshipTime : copy.publicTime);
 const fee = venueFees[place.slug]?.[lang] ?? (paidVenue ? copy.museumFee : worship ? copy.worshipFee : copy.publicFee);
-const photos = paidVenue ? copy.museumPhoto : worship ? copy.worshipPhoto : copy.publicPhoto;
 const photo = nearbyPhotos[place.slug];
 const venue = venueSites[place.slug];
 const review = reviewSnapshots[place.slug];
@@ -23,15 +31,17 @@ const reviewLabel = {
 }[lang];
 const venueLabel = { ms: 'Laman tempat lawatan', en: 'Venue website', zh: '场馆网站' }[lang];
 const position = places.indexOf(place);
+const next = places.find((item) => item.slug === guide.next)!;
 const nearby = places.slice(Math.max(0, position - 2), position + 3).filter((item) => item !== place);
 const directions = 'https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=Chew+Jetty%2C+George+Town%2C+Penang&destination='
-  + encodeURIComponent(`${place.name.en}, ${place.address}, George Town, Penang`);
+  + encodeURIComponent(place.destination);
 const faq = [
-  [copy.from, copy.walk],
+  [copy.from, walking],
   [copy.time, hours],
   [copy.entry, fee],
-  [copy.photo, photos],
-  [copy.add, nearby.map((item) => item.name[lang]).join(lang === 'zh' ? '、' : ', ')],
+  [detail.plan, visit],
+  [copy.add, detail.stop3 + ' ' + next.name[lang]],
+  guideFaq[place.slug][lang],
 ];
 const schema = {
   '@context': 'https://schema.org',
@@ -52,28 +62,37 @@ const schema = {
       <div class="mx-auto max-w-4xl">
         <a class="font-semibold text-ocean underline" href={nearbyPath(lang)}>{copy.all}</a>
         <h1 class="mt-4 font-display text-4xl font-bold text-ocean sm:text-5xl">{name}</h1>
-        <p class="mt-4 max-w-2xl text-lg text-ink/80">{place.text[lang]}</p>
+        <p class="mt-4 max-w-2xl text-lg text-ink/80">{place.address}, George Town</p>
         {review && <p class="mt-4">
           <strong>{review.score} / 5 ({review.count.toLocaleString('en-MY')})</strong>
           · <a class="text-ocean underline" href={review.source}>{reviewLabel}</a>
         </p>}
         <div class="mt-6 flex flex-wrap gap-5">
+          <a class="font-semibold text-ocean underline" href={place.map}>{name} · {copy.map}</a>
           <a class="font-semibold text-ocean underline" href={directions}>{copy.directions}</a>
           <a class="font-semibold text-ocean underline" href={place.map}>{copy.reviews}</a>
         </div>
       </div>
     </header>
     <div class="mx-auto grid max-w-4xl gap-8 px-4 py-10 sm:px-6 lg:px-8">
+      <section class="card" aria-labelledby="site-management">
+        <h2 id="site-management" class="font-display text-2xl font-bold text-ocean">{aboutTitle}</h2>
+        {operator && <p class="mt-3"><strong>{detail.operator}</strong> · {operator}
+          {manager && <> · <a class="text-ocean underline" href={manager.source}>{detail.references}</a></>}
+        </p>}
+        <p class="mt-3">{place.text[lang]}</p>
+        <p class="mt-3">{detail.oversight} <a class="text-ocean underline" href={heritageManager}>{detail.manager}</a></p>
+      </section>
       {photo && <figure>
-        <img class="w-full max-w-md rounded-xl" src={photo.src} alt={name} decoding="async" />
+        <img class="w-full max-w-md rounded-xl" src={photo.src} alt={name} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
         <figcaption class="mt-2 text-sm">
-          <a class="text-ocean underline" href={photo.source}>{photo.author} · Wikimedia Commons</a> · <a class="text-ocean underline" href={photo.license}>{photo.label}</a>
+          <a class="text-ocean underline" href={photo.source}>{photo.author}{photo.provider ? " · " + photo.provider : ""}</a>{photo.license && <> · <a class="text-ocean underline" href={photo.license}>{photo.label}</a></>}
         </figcaption>
       </figure>}
       <section class="card">
         <h2 class="font-display text-2xl font-bold text-ocean">{copy.info}</h2>
         <dl class="mt-4 grid gap-4 sm:grid-cols-2">
-          {[[copy.address, `${place.address}, George Town, Pulau Pinang`], [copy.access, hours], [copy.tickets, fee], ...(place.operator ? [[copy.operator, place.operator]] : [])].map(([label, value]) => (
+          {[[copy.address, `${place.address}, George Town, Pulau Pinang`], [copy.access, hours], [copy.tickets, fee], ...(operator ? [[copy.operator, operator]] : [])].map(([label, value]) => (
             <div><dt class="font-semibold">{label}</dt><dd class="mt-1">{value}</dd></div>
           ))}
         </dl>
@@ -84,21 +103,27 @@ const schema = {
         </p>
       </section>
       <section>
+        <h2 class="font-display text-2xl font-bold text-ocean">{detail.history}</h2>
+        <p class="mt-3">{history}</p>
+      </section>
+      <section>
         <h2 class="font-display text-2xl font-bold text-ocean">{copy.transport}</h2>
-        <p class="mt-3">{copy.walk}</p>
+        <p class="mt-3">{walking}</p>
+        <p class="mt-3">{detail.transport}</p>
+        <a class="mt-3 mr-4 inline-block text-ocean underline" href={directions}>{copy.directions}</a>
         <a class="mt-3 inline-block text-ocean underline" href={place.map}>{copy.map}</a>
       </section>
       <section>
         <h2 class="font-display text-2xl font-bold text-ocean">{copy.route}</h2>
         <ol class="mt-3 list-decimal space-y-2 pl-6">
-          <li><a class="text-ocean underline" href={getLocalizedPath(lang, '/')}>Chew Jetty</a></li>
-          <li><a class="text-ocean underline" href={place.map}>{name}</a></li>
-          <li><a class="text-ocean underline" href={nearbyPath(lang, nearby[0].slug)}>{nearby[0].name[lang]}</a></li>
+          <li><a class="text-ocean underline" href={getLocalizedPath(lang, '/')}>Chew Jetty</a> · {detail.stop1}</li>
+          <li><a class="text-ocean underline" href={place.map}>{name}</a> · {detail.stop2}</li>
+          <li>{detail.stop3} <a class="text-ocean underline" href={nearbyPath(lang, next.slug)}>{next.name[lang]}</a></li>
         </ol>
       </section>
       <section>
         <h2 class="font-display text-2xl font-bold text-ocean">{copy.tips}</h2>
-        <p class="mt-3">{photos}</p>
+        <p class="mt-3">{visit}</p>
       </section>
       <section>
         <h2 class="font-display text-2xl font-bold text-ocean">{copy.questions}</h2>

@@ -52,6 +52,7 @@ export const venueSites: Partial<Record<string, string>> = {
   'penang-3d-trick-art-museum': 'https://www.penangtrickart.com/',
   'blue-mansion': 'https://www.cheongfatttzemansion.com/',
   'tech-dome-penang': 'https://mail.techdomepenang.org/admission',
+  'wonderfood-museum': 'https://wonderfoodmuseum.com.my/',
   'church-of-assumption': 'https://pgdiocese.org/church-of-the-assumption-penang',
 };
 
@@ -72,6 +73,11 @@ export function venueHours(slug: string, lang: Lang) {
 }
 
 export const venueFees: Partial<Record<string, Record<Lang, string>>> = {
+  'wonderfood-museum': {
+    ms: 'Dewasa RM20 bagi pelawat tempatan atau RM30 bagi pelawat asing. Kadar kanak-kanak 3–17 tahun, pelajar kolej dan warga emas ialah RM15 atau RM20.',
+    en: 'Adult admission is RM20 for local visitors or RM30 for foreign visitors. Ages 3–17, college students and seniors pay RM15 or RM20.',
+    zh: '本地访客成人票 RM20，外国访客成人票 RM30。3 至 17 岁、大学生及长者的对应票价为 RM15 或 RM20。',
+  },
   'tech-dome-penang': {
     ms: 'Dewasa (13 tahun ke atas) RM28 dengan MyKad atau RM56 tanpa MyKad. Kanak-kanak 5–12 tahun RM16 atau RM32. Pameran khas tertentu dikenakan caj tambahan.',
     en: 'Adults aged 13+ pay RM28 with MyKad or RM56 without it. Children aged 5–12 pay RM16 or RM32. Some special exhibits cost extra.',

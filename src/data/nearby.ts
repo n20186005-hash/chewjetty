@@ -7,13 +7,14 @@ export const heritageMap = 'https://www.mypenang.gov.my/uploads/downloads/0_1707
 type Kind = 'clan' | 'worship' | 'museum' | 'outside' | 'street';
 
 export const places = raw.trim().split('\n').map((line) => {
-  const [slug, names, zh, address, kind, operator, , msText, enText, zhText] = line.split('|');
+  const [slug, names, zh, address, kind, operator, mapName, msText, enText, zhText] = line.split('|');
   const [ms, en = ms] = names.split('~');
+  const destination = `${mapName || en}, ${address}, George Town, Penang, Malaysia`;
   return {
-    slug, address, kind: kind as Kind, operator,
+    slug, address, destination, kind: kind as Kind, operator,
     name: { ms, en, zh },
     text: { ms: msText, en: enText, zh: zhText },
-    map: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${en}, ${address}, George Town, Penang`),
+    map: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(destination),
   };
 });
 

@@ -5,7 +5,8 @@ import FaqAccordion from '@/components/FaqAccordion.astro';
 import PhotoCredit from '@/components/PhotoCredit.astro';
 import { SITE, PHOTOS, SOCIAL_IMAGE, HERO_IMAGE, MAP_EMBED_SRC } from '@/consts';
 import { getTranslation } from '@/i18n';
-import { nearbyCopy, nearbyPath } from '@/data/nearby';
+import { nearbyCopy, nearbyPath, places } from '@/data/nearby';
+import { detailCopy } from '@/data/nearby-guide';
 import type { Lang } from '@/i18n/ui';
 
 interface Props {
@@ -14,6 +15,8 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getTranslation(lang);
+const nearbyCardSlugs = ['', 'khoo-kongsi', 'fort-cornwallis', 'kapitan-keling-mosque', 'little-india', ''];
+const featuredGuides = places.filter(({ slug }) => ['cheah-kongsi', 'pinang-peranakan-mansion', 'penang-ferry-museum', 'blue-mansion'].includes(slug));
 
 const gallery = PHOTOS.map((photo) => ({
   ...photo,
@@ -367,19 +370,23 @@ const transportIcons: Record<string, string> = {
         <p class="mx-auto mt-4 max-w-2xl text-ink/70">{t.nearby.intro}</p>
       </div>
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {t.nearby.attractions.map((a) => (
+        {t.nearby.attractions.map((a, index) => (
           <div class="card transition hover:shadow-float">
             <div class="mb-3 flex items-center justify-between">
-              <h3 class="font-display text-lg font-bold text-ocean">{a.name}</h3>
+              <h3 class="font-display text-lg font-bold text-ocean">{nearbyCardSlugs[index] ? <a class="underline" href={nearbyPath(lang, nearbyCardSlugs[index])}>{a.name}</a> : a.name}</h3>
               <span class="rounded-full bg-ocean-50 px-2.5 py-1 text-xs font-semibold text-ocean">{a.distance}</span>
             </div>
             <p class="text-ink/80">{a.description}</p>
           </div>
         ))}
       </div>
-      <p class="mt-8 text-center">
+      <nav class="mt-8 text-center" aria-label={detailCopy[lang].featured}>
+        <h3 class="font-display text-xl font-bold text-ocean">{detailCopy[lang].featured}</h3>
+        <ul class="my-4 flex flex-wrap justify-center gap-x-6 gap-y-3">
+          {featuredGuides.map((place) => <li><a class="text-ocean underline" href={nearbyPath(lang, place.slug)}>{place.name[lang]}</a></li>)}
+        </ul>
         <a class="font-semibold text-ocean underline" href={nearbyPath(lang)}>{nearbyCopy[lang].all}</a>
-      </p>
+      </nav>
     </div>
   </section>
 
