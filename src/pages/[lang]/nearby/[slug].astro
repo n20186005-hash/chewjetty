@@ -1,0 +1,12 @@
+---
+import NearbyPlacePage from '@/components/NearbyPlacePage.astro';
+import { places } from '@/data/nearby';
+import { LANGUAGES } from '@/i18n/ui';
+
+export function getStaticPaths() {
+  return LANGUAGES.filter(({ code }) => code !== 'ms').flatMap(({ code }) =>
+    places.map((place) => ({ params: { lang: code, slug: place.slug }, props: { place } })),
+  );
+}
+---
+<NearbyPlacePage lang={Astro.params.lang} place={Astro.props.place} />

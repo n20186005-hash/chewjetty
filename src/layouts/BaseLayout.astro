@@ -12,6 +12,7 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
   canonical?: string;
   pathname?: string;
   /** Imej LCP (hero) untuk dipraload — hanya laman dengan imej besar di atas fold. */
@@ -27,6 +28,7 @@ const {
   title,
   description,
   image = SOCIAL_IMAGE,
+  imageAlt,
   canonical,
   pathname,
   preloadImage,
@@ -120,6 +122,7 @@ const jsonLd = {
       title={metaTitle}
       description={metaDescription}
       image={image}
+      imageAlt={imageAlt}
       lang={lang}
       canonical={canonical}
       pathname={pathname}

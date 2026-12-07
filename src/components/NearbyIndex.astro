@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { nearbyCopy, nearbyPath, places } from '@/data/nearby';
+import type { Lang } from '@/i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const copy = nearbyCopy[lang];
+---
+<BaseLayout lang={lang} title={copy.title} description={copy.intro} breadcrumb={copy.title}>
+  <section class="mx-auto max-w-6xl px-4 pb-16 pt-24 sm:px-6 lg:px-8">
+    <h1 class="font-display text-4xl font-bold text-ocean">{copy.title}</h1>
+    <p class="mt-4 max-w-3xl text-ink/80">{copy.intro}</p>
+    <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {places.map((place) => (
+        <li class="card">
+          <h2 class="font-display text-xl font-bold text-ocean"><a class="underline" href={nearbyPath(lang, place.slug)}>{place.name[lang]}</a></h2>
+          <p class="mt-2 text-sm text-ink/70">{place.address}</p>
+          <p class="mt-3">{place.text[lang]}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

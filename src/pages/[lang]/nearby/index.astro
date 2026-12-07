@@ -1,0 +1,9 @@
+---
+import NearbyIndex from '@/components/NearbyIndex.astro';
+import { LANGUAGES } from '@/i18n/ui';
+
+export function getStaticPaths() {
+  return LANGUAGES.filter(({ code }) => code !== 'ms').map(({ code }) => ({ params: { lang: code } }));
+}
+---
+<NearbyIndex lang={Astro.params.lang} />

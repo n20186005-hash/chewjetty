@@ -5,6 +5,7 @@ import FaqAccordion from '@/components/FaqAccordion.astro';
 import PhotoCredit from '@/components/PhotoCredit.astro';
 import { SITE, PHOTOS, SOCIAL_IMAGE, HERO_IMAGE, MAP_EMBED_SRC } from '@/consts';
 import { getTranslation } from '@/i18n';
+import { nearbyCopy, nearbyPath } from '@/data/nearby';
 import type { Lang } from '@/i18n/ui';
 
 interface Props {
@@ -376,6 +377,9 @@ const transportIcons: Record<string, string> = {
           </div>
         ))}
       </div>
+      <p class="mt-8 text-center">
+        <a class="font-semibold text-ocean underline" href={nearbyPath(lang)}>{nearbyCopy[lang].all}</a>
+      </p>
     </div>
   </section>
 

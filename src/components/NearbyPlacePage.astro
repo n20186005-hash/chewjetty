@@ -1,0 +1,121 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { heritageMap, nearbyCopy, nearbyPath, places, tourismMap, type NearbyPlace } from '@/data/nearby';
+import { nearbyPhotos } from '@/data/nearby-photos';
+import { reviewSnapshots, venueFees, venueHours, venueSites } from '@/data/nearby-visiting';
+import { getLocalizedPath, type Lang } from '@/i18n/ui';
+
+const { lang, place } = Astro.props as { lang: Lang; place: NearbyPlace };
+const copy = nearbyCopy[lang];
+const name = place.name[lang];
+const paidVenue = ['museum', 'clan'].includes(place.kind);
+const worship = place.kind === 'worship';
+const hours = venueHours(place.slug, lang) ?? (paidVenue ? copy.museumTime : worship ? copy.worshipTime : copy.publicTime);
+const fee = venueFees[place.slug]?.[lang] ?? (paidVenue ? copy.museumFee : worship ? copy.worshipFee : copy.publicFee);
+const photos = paidVenue ? copy.museumPhoto : worship ? copy.worshipPhoto : copy.publicPhoto;
+const photo = nearbyPhotos[place.slug];
+const venue = venueSites[place.slug];
+const review = reviewSnapshots[place.slug];
+const reviewLabel = {
+  ms: 'Ulasan Google melalui Visit Penang, diakses 7 Disember 2026',
+  en: 'Google reviews via Visit Penang, accessed 7 December 2026',
+  zh: 'Google 评价，经 Visit Penang 转述，查阅于 2026 年 12 月 7 日',
+}[lang];
+const venueLabel = { ms: 'Laman tempat lawatan', en: 'Venue website', zh: '场馆网站' }[lang];
+const position = places.indexOf(place);
+const nearby = places.slice(Math.max(0, position - 2), position + 3).filter((item) => item !== place);
+const directions = 'https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=Chew+Jetty%2C+George+Town%2C+Penang&destination='
+  + encodeURIComponent(`${place.name.en}, ${place.address}, George Town, Penang`);
+const faq = [
+  [copy.from, copy.walk],
+  [copy.time, hours],
+  [copy.entry, fee],
+  [copy.photo, photos],
+  [copy.add, nearby.map((item) => item.name[lang]).join(lang === 'zh' ? '、' : ', ')],
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  '@id': new URL(nearbyPath(lang, place.slug) + '#attraction', Astro.site).href,
+  name,
+  description: place.text[lang],
+  address: { '@type': 'PostalAddress', streetAddress: place.address, addressLocality: 'George Town', addressRegion: 'Penang', addressCountry: 'MY' },
+  hasMap: place.map,
+  image: photo ? new URL(photo.src, Astro.site).href : undefined,
+  inLanguage: lang,
+};
+---
+<BaseLayout lang={lang} title={`${name} | ${copy.title}`} description={place.text[lang]} image={photo?.src} imageAlt={photo ? name : undefined} breadcrumb={name}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+  <article>
+    <header class="bg-ocean-50 px-4 pb-12 pt-24 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-4xl">
+        <a class="font-semibold text-ocean underline" href={nearbyPath(lang)}>{copy.all}</a>
+        <h1 class="mt-4 font-display text-4xl font-bold text-ocean sm:text-5xl">{name}</h1>
+        <p class="mt-4 max-w-2xl text-lg text-ink/80">{place.text[lang]}</p>
+        {review && <p class="mt-4">
+          <strong>{review.score} / 5 ({review.count.toLocaleString('en-MY')})</strong>
+          · <a class="text-ocean underline" href={review.source}>{reviewLabel}</a>
+        </p>}
+        <div class="mt-6 flex flex-wrap gap-5">
+          <a class="font-semibold text-ocean underline" href={directions}>{copy.directions}</a>
+          <a class="font-semibold text-ocean underline" href={place.map}>{copy.reviews}</a>
+        </div>
+      </div>
+    </header>
+    <div class="mx-auto grid max-w-4xl gap-8 px-4 py-10 sm:px-6 lg:px-8">
+      {photo && <figure>
+        <img class="w-full max-w-md rounded-xl" src={photo.src} alt={name} decoding="async" />
+        <figcaption class="mt-2 text-sm">
+          <a class="text-ocean underline" href={photo.source}>{photo.author} · Wikimedia Commons</a> · <a class="text-ocean underline" href={photo.license}>{photo.label}</a>
+        </figcaption>
+      </figure>}
+      <section class="card">
+        <h2 class="font-display text-2xl font-bold text-ocean">{copy.info}</h2>
+        <dl class="mt-4 grid gap-4 sm:grid-cols-2">
+          {[[copy.address, `${place.address}, George Town, Pulau Pinang`], [copy.access, hours], [copy.tickets, fee], ...(place.operator ? [[copy.operator, place.operator]] : [])].map(([label, value]) => (
+            <div><dt class="font-semibold">{label}</dt><dd class="mt-1">{value}</dd></div>
+          ))}
+        </dl>
+        <p class="mt-4 flex flex-wrap gap-4">
+          {venue && <a class="text-ocean underline" href={venue}>{venueLabel}</a>}
+          <a class="text-ocean underline" href={tourismMap}>{copy.source}</a>
+          <a class="text-ocean underline" href={heritageMap}>{copy.heritage}</a>
+        </p>
+      </section>
+      <section>
+        <h2 class="font-display text-2xl font-bold text-ocean">{copy.transport}</h2>
+        <p class="mt-3">{copy.walk}</p>
+        <a class="mt-3 inline-block text-ocean underline" href={place.map}>{copy.map}</a>
+      </section>
+      <section>
+        <h2 class="font-display text-2xl font-bold text-ocean">{copy.route}</h2>
+        <ol class="mt-3 list-decimal space-y-2 pl-6">
+          <li><a class="text-ocean underline" href={getLocalizedPath(lang, '/')}>Chew Jetty</a></li>
+          <li><a class="text-ocean underline" href={place.map}>{name}</a></li>
+          <li><a class="text-ocean underline" href={nearbyPath(lang, nearby[0].slug)}>{nearby[0].name[lang]}</a></li>
+        </ol>
+      </section>
+      <section>
+        <h2 class="font-display text-2xl font-bold text-ocean">{copy.tips}</h2>
+        <p class="mt-3">{photos}</p>
+      </section>
+      <section>
+        <h2 class="font-display text-2xl font-bold text-ocean">{copy.questions}</h2>
+        {faq.map(([question, answer]) => (
+          <details class="mt-3 rounded-xl bg-ocean-50 p-4">
+            <summary class="cursor-pointer font-semibold">{question}</summary>
+            <p class="mt-2">{answer}</p>
+          </details>
+        ))}
+      </section>
+      <nav aria-label={copy.other}>
+        <h2 class="font-display text-2xl font-bold text-ocean">{copy.other}</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-6">
+          {nearby.map((item) => <li><a class="text-ocean underline" href={nearbyPath(lang, item.slug)}>{item.name[lang]}</a></li>)}
+          <li><a class="text-ocean underline" href={nearbyPath(lang)}>{copy.all}</a></li>
+        </ul>
+      </nav>
+    </div>
+  </article>
+</BaseLayout>
