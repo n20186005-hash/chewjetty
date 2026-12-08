@@ -499,24 +499,24 @@
     "intro": "资料核对：2026年10月19日。本独立指南区分姓周桥具体地点与姓氏桥群目录，出发前请再确认时间和通行安排。",
     "items": [
       {
-        "label": "Google Maps — Chew Jetty",
+        "label": "Google 地图 · 姓周桥",
         "url": "https://maps.app.goo.gl/fa5EV5aNcFuW1jhL8",
         "note": "09:00–21:00；周四至21:30（Google地图）"
       },
       {
-        "label": "Penang Global Tourism — Chew Jetty",
+        "label": "槟城旅游局 · 姓周桥",
         "url": "https://www.mypenang.gov.my/view_directory.php?id=UXpDS1dXTStObzMrODdtcHBYQkJLZz09",
         "note": "59A, Chew Jetty, Weld Quay · +60 11-6246 2884"
       },
       {
-        "label": "Penang Global Tourism — Clan Jetties",
+        "label": "槟城旅游局 · 姓氏桥群",
         "url": "https://www.mypenang.gov.my/view_directory.php?id=ZW5mTlJKcWR2RXZ5eDkyS29yOVRWdz09",
         "note": "姓氏桥群：每日11:00–21:00；范围与姓周桥具体地点不同。"
       },
       {
-        "label": "UNESCO World Heritage Centre",
+        "label": "联合国教科文组织世界遗产中心",
         "url": "https://whc.unesco.org/en/list/1223/",
-        "note": "Melaka and George Town: Historic Cities of the Straits of Malacca"
+        "note": "马六甲和乔治市：马六甲海峡历史城市"
       }
     ]
   },

@@ -20,6 +20,11 @@ export const places = raw.trim().split('\n').map((line) => {
 
 export type NearbyPlace = (typeof places)[number];
 
+export function localizedStreetAddress(place: NearbyPlace, lang: Lang): string {
+  const level = { ms: 'Aras 4, ', en: 'Level 4, ', zh: '4 楼，' }[lang];
+  return place.address.replace(/^Aras 4, /, level);
+}
+
 export function nearbyPath(lang: Lang, slug?: string) {
   return getLocalizedPath(lang, slug ? `/nearby/${slug}/` : '/nearby/');
 }

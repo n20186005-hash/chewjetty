@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { nearbyCopy, nearbyPath, places } from '@/data/nearby';
+import { localizedStreetAddress, nearbyCopy, nearbyPath, places } from '@/data/nearby';
 import type { Lang } from '@/i18n/ui';
 
 const { lang } = Astro.props as { lang: Lang };
@@ -14,7 +14,7 @@ const copy = nearbyCopy[lang];
       {places.map((place) => (
         <li class="card">
           <h2 class="font-display text-xl font-bold text-ocean"><a class="underline" href={nearbyPath(lang, place.slug)}>{place.name[lang]}</a></h2>
-          <p class="mt-2 text-sm text-ink/70">{place.address}</p>
+          <p class="mt-2 text-sm text-ink/70">{localizedStreetAddress(place, lang)}</p>
           <p class="mt-3">{place.text[lang]}</p>
         </li>
       ))}

@@ -37,6 +37,18 @@ export const localManagers: Partial<Record<string, { name: string; source: strin
   'esplanade': { name: 'Majlis Bandaraya Pulau Pinang (MBPP)', source: 'https://www.mbpp.gov.my/images/age-friendly-city/document/Age-Friendly-City-Strategic-Action-Plan-Book-021224.pdf' },
 };
 
+export const localizedOperators: Partial<Record<string, Partial<Record<Lang, string>>>> = {
+  'acheen-street-mosque': { en: 'Penang State Islamic Religious Council (MAINPP), Wakaf', zh: '槟城州伊斯兰宗教理事会（MAINPP）宗教慈善信托' },
+  'han-jiang-ancestral-temple': { ms: 'Persatuan Teochew Pulau Pinang', zh: '槟城潮州会馆' },
+  'sri-maha-mariamman-temple': { ms: 'Lembaga Wakaf Hindu Pulau Pinang', zh: '槟城兴都基金会' },
+  'kuan-yin-temple': { ms: 'Pemegang amanah Tokong Kuan Yin', zh: '广福宫信托委员会' },
+  'church-of-assumption': { ms: 'Keuskupan Katolik Roma Pulau Pinang', zh: '天主教槟城教区' },
+  'tech-dome-penang': { zh: '槟城科技中心（Penang Tech Centre）' },
+  'esplanade': { en: 'Penang Island City Council (MBPP)', zh: '槟岛市政厅（MBPP）' },
+  'penang-city-hall': { en: 'Penang Island City Council (MBPP)', zh: '槟岛市政厅（MBPP）' },
+  'penang-state-assembly': { en: 'Penang State Legislative Assembly', zh: '槟城州立法议会' },
+};
+
 export const detailCopy = {
   ms: { about: 'Tentang', history: 'Sejarah, seni bina dan perincian untuk dilihat', manager: 'Pengurusan tapak warisan', oversight: 'George Town World Heritage Incorporated mengurus pemuliharaan tapak Warisan Dunia George Town pada peringkat kawasan.', operator: 'Pengendali atau badan setempat', references: 'Sumber pengurusan', transport: 'Dari terminal feri, gunakan pintu keluar ke Pengkalan Weld. Untuk bas Rapid Penang, semak hentian hab Jetty atau KOMTAR mengikut laluan anda.', note: 'Apakah perincian yang patut saya perhatikan?', plan: 'Bagaimana merancang lawatan dan foto?', stop1: 'Ikut laluan masuk yang dinyatakan di atas.', stop2: 'Perhatikan ciri utama tapak sebelum bergerak ke hentian seterusnya.', stop3: 'Sambung berjalan ke', featured: 'Panduan tarikan berhampiran' },
   en: { about: 'About', history: 'History, architecture and details to look for', manager: 'World Heritage Site management', oversight: 'George Town World Heritage Incorporated manages conservation across the George Town World Heritage Site.', operator: 'Venue operator or local body', references: 'Management source', transport: 'From the ferry terminal, exit onto Weld Quay. For Rapid Penang buses, check the Jetty or KOMTAR hub against your route.', note: 'What details should I look for?', plan: 'How should I plan the visit and photos?', stop1: 'Follow the street approach above.', stop2: 'Take time to see the principal features before moving on.', stop3: 'Continue on foot to', featured: 'Nearby attraction guides' },

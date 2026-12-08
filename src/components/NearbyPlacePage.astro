@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { heritageMap, nearbyCopy, nearbyPath, places, tourismMap, type NearbyPlace } from '@/data/nearby';
-import { approach, detailCopy, guideFaq, guides, heritageManager, localManagers } from '@/data/nearby-guide';
+import { heritageMap, localizedStreetAddress, nearbyCopy, nearbyPath, places, tourismMap, type NearbyPlace } from '@/data/nearby';
+import { approach, detailCopy, guideFaq, guides, heritageManager, localManagers, localizedOperators } from '@/data/nearby-guide';
 import { etiquette, experiences, highlights, labels, lodging, placeTypes, transport } from '@/data/nearby-experience';
 import { nearbyPhotos } from '@/data/nearby-photos';
 import { reviewSnapshots, venueFees, venueHours, venuePhones, venueSites } from '@/data/nearby-visiting';
@@ -18,13 +18,13 @@ const plan = experience.plan[lang];
 const stay = lodging[guide.area][lang];
 const transit = transport[guide.area === 'Carnarvon' ? 'hub' : 'jetty'][lang];
 const heading = (key: keyof typeof labels) => labels[key][lang];
-const streetAddress = place.address.replace('Aras 4, ', { ms: 'Aras 4, ', en: 'Level 4, ', zh: '4 楼，' }[lang]);
+const streetAddress = localizedStreetAddress(place, lang);
 const address = `${streetAddress}, ${heading('region')}`;
 const history = guide.history[lang];
 const visit = guide.tips[lang];
 const walking = approach[guide.area][lang];
 const manager = localManagers[place.slug];
-const operator = manager?.name ?? place.operator;
+const operator = localizedOperators[place.slug]?.[lang] ?? manager?.name ?? (place.operator === place.name.en ? place.name[lang] : place.operator);
 const aboutTitle = lang === 'zh' ? detail.about + name : detail.about + ' ' + name;
 const paidVenue = ['museum', 'clan'].includes(place.kind);
 const worship = place.kind === 'worship';
