@@ -2,6 +2,7 @@ import type { Lang } from '@/i18n/ui';
 
 const dailyHours: Partial<Record<string, string>> = {
   'khoo-kongsi': '09:00–17:00',
+  'sun-yat-sen-museum': '09:00–18:00',
   'asia-camera-museum': '10:00–18:00',
   'pinang-peranakan-mansion': '09:30–17:00',
   'wonderfood-museum': '09:00–18:00',
@@ -15,10 +16,25 @@ const dailyHours: Partial<Record<string, string>> = {
 };
 
 const localHours: Partial<Record<string, Record<Lang, string>>> = {
+  'teochew-puppet-opera-house': {
+    ms: '09:00–17:00, Khamis–Selasa. Tutup pada hari Rabu.',
+    en: '09:00–17:00, Thursday–Tuesday. Closed Wednesday.',
+    zh: '周四至周二 09:00–17:00，周三闭馆。',
+  },
+  'st-georges-church': {
+    ms: 'Lawatan Isnin–Khamis dan Sabtu 10:00–12:00, Ahad 08:00–12:30. Tutup pada hari Jumaat.',
+    en: 'Public visits 10:00–12:00 Monday–Thursday and Saturday, 08:00–12:30 Sunday. Closed Friday.',
+    zh: '访客时段为周一至周四及周六 10:00–12:00、周日 08:00–12:30。周五关闭。',
+  },
+  'church-of-assumption': {
+    ms: 'Lawatan Isnin–Sabtu 09:00–16:00. Misa Ahad 10:00–11:00.',
+    en: 'Public visits Monday–Saturday 09:00–16:00. Sunday Mass 10:00–11:00.',
+    zh: '周一至周六 09:00–16:00 开放参观，周日弥撒 10:00–11:00。',
+  },
   'cheah-kongsi': {
-    ms: '07:30–16:30 setiap hari, kecuali ketika ada acara.',
-    en: '07:30–16:30 daily, with closures during events.',
-    zh: '每日 07:30–16:30，举办活动时可能停开。',
+    ms: '09:30–16:30 setiap hari, kecuali ketika ada acara.',
+    en: '09:30–16:30 daily, with closures during events.',
+    zh: '每日 09:30–16:30，宗亲活动期间暂停参观。',
   },
   'batik-painting-museum': {
     ms: '10:00–18:00 Selasa–Sabtu, tutup pada cuti umum.',
@@ -26,9 +42,9 @@ const localHours: Partial<Record<string, Record<Lang, string>>> = {
     zh: '周二至周六 10:00–18:00，公共假日休馆。',
   },
   'blue-mansion': {
-    ms: 'Lawatan berpandu dijadualkan pada 11:00 dan 15:30. Semak slot ketika membuat tempahan.',
-    en: 'Guided tours are listed at 11:00 and 15:30. Check the available slots when booking.',
-    zh: '导览通常为 11:00 和 15:30，预约时请核对可选场次。',
+    ms: 'Lawatan berpandu setiap hari pada 11:00 dan 15:30, selama 45 minit.',
+    en: 'Daily guided tours at 11:00 and 15:30, lasting 45 minutes.',
+    zh: '每日 11:00 和 15:30 各有一场导览，约 45 分钟。',
   },
   'kapitan-keling-mosque': {
     ms: '11:30–21:00, ditutup untuk solat Jumaat 12:00–15:00.',
@@ -44,13 +60,14 @@ const localHours: Partial<Record<string, Record<Lang, string>>> = {
 
 export const venueSites: Partial<Record<string, string>> = {
   'khoo-kongsi': 'https://khookongsi.com.my/',
+  'cheah-kongsi': 'https://atap.org.my/members/seh-tek-tong-cheah-kongsi/',
   'sun-yat-sen-museum': 'https://www.sunyatsenpenang.com/',
   'asia-camera-museum': 'https://asiacameramuseum.com/',
   'batik-painting-museum': 'https://www.batikpg.com/',
   'pinang-peranakan-mansion': 'https://www.pinangperanakanmansion.com.my/',
   'penang-ferry-museum': 'https://penangferrymuseum.com/ticket',
   'penang-3d-trick-art-museum': 'https://www.penangtrickart.com/',
-  'blue-mansion': 'https://www.cheongfatttzemansion.com/',
+  'blue-mansion': 'https://www.cheongfatttzemansion.com/thebluemansion/discover/daily-tours/',
   'tech-dome-penang': 'https://mail.techdomepenang.org/admission',
   'wonderfood-museum': 'https://wonderfoodmuseum.com.my/',
   'church-of-assumption': 'https://pgdiocese.org/church-of-the-assumption-penang',
@@ -63,16 +80,25 @@ export function venueHours(slug: string, lang: Lang) {
     en: `Daily ${daily}.`,
     zh: `每日 ${daily}。`,
   }[lang]);
-  if (!statedHours) return;
-  const reminder = {
-    ms: 'Semak perubahan jadual dengan tempat lawatan.',
-    en: 'Check schedule changes with the venue.',
-    zh: '临时调整请以现场或场馆公告为准。',
-  };
-  return `${statedHours} ${reminder[lang]}`;
+  return statedHours;
 }
 
 export const venueFees: Partial<Record<string, Record<Lang, string>>> = {
+  'cheah-kongsi': {
+    ms: 'Dewasa 13 tahun ke atas RM10. Kanak-kanak 3–12 tahun RM5.',
+    en: 'Adults aged 13 and over RM10. Children aged 3–12 RM5.',
+    zh: '13 岁及以上 RM10，3 至 12 岁儿童 RM5。',
+  },
+  'blue-mansion': {
+    ms: 'Lawatan berpandu RM25 untuk dewasa dan RM12.50 untuk kanak-kanak bawah 12 tahun. Tempah slot sebelum tiba.',
+    en: 'Guided tour RM25 for adults and RM12.50 for children under 12. Book your time slot before arrival.',
+    zh: '导览成人票 RM25，未满 12 岁儿童 RM12.50。到访前先预约场次。',
+  },
+  'penang-3d-trick-art-museum': {
+    ms: 'Dewasa 13 tahun ke atas RM18 dengan MyKad atau RM28 tanpa MyKad. Kanak-kanak 4–12 tahun RM12 atau RM18.',
+    en: 'Adults aged 13 and over RM18 with MyKad or RM28 without MyKad. Children aged 4–12 RM12 or RM18.',
+    zh: '13 岁及以上持 MyKad 为 RM18，无 MyKad 为 RM28。4 至 12 岁儿童对应票价为 RM12 或 RM18。',
+  },
   'wonderfood-museum': {
     ms: 'Dewasa RM20 bagi pelawat tempatan atau RM30 bagi pelawat asing. Kadar kanak-kanak 3–17 tahun, pelajar kolej dan warga emas ialah RM15 atau RM20.',
     en: 'Adult admission is RM20 for local visitors or RM30 for foreign visitors. Ages 3–17, college students and seniors pay RM15 or RM20.',
@@ -90,7 +116,21 @@ export const venueFees: Partial<Record<string, Record<Lang, string>>> = {
   },
 };
 
-export const reviewSnapshots: Partial<Record<string, { score: number; count: number; source: string }>> = {
+export const venuePhones: Partial<Record<string, string>> = {
+  'cheah-kongsi': '+6042613837',
+  'sun-yat-sen-museum': '+60162121910',
+  'asia-camera-museum': '+601118599878',
+  'teochew-puppet-opera-house': '+601113158477',
+  'st-georges-church': '+6042260708',
+  'church-of-assumption': '+6042261502',
+  'sri-maha-mariamman-temple': '+6042624563',
+  'penang-3d-trick-art-museum': '+6042631628',
+  'blue-mansion': '+6042620006',
+  'wonderfood-museum': '+6042519095',
+};
+
+export const reviewSnapshots: Partial<Record<string, { score: number; count: number; source: string; date?: string }>> = {
+  'blue-mansion': { score: 4.4, count: 5545, source: 'https://www.visitpenang.com/attractions/cheong-fatt-tze-blue-mansion', date: '2026-12-08' },
   'pinang-peranakan-mansion': { score: 4.5, count: 6355, source: 'https://www.visitpenang.com/attractions/pinang-peranakan-mansion' },
   'tech-dome-penang': { score: 4.4, count: 1058, source: 'https://www.visitpenang.com/attractions/tech-dome-penang' },
 };

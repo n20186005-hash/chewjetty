@@ -1,0 +1,31 @@
+cheah-kongsi|Street gate, open courtyard and raised ceremonial hall|Pintu jalan, halaman terbuka dan dewan upacara bertingkat|临街门楼、开阔庭院、抬高的礼仪正厅
+khoo-kongsi|Courtyard, stone reliefs and an ornamented roofline|Halaman, ukiran timbul batu dan rabung berhias|广场庭院、门廊石雕、装饰繁密的屋脊
+acheen-street-mosque|Egyptian-style minaret and the old Hajj neighbourhood|Menara gaya Mesir dan kejiranan haji lama|埃及式宣礼塔、旧日朝觐街区
+sun-yat-sen-museum|Narrow townhouse plan, historic interior and central air well|Pelan rumah sempit, dalaman lama dan telaga udara tengah|狭长店屋格局、历史室内陈设、中央天井
+asia-camera-museum|Upstairs gallery, antique cameras and early projectors|Galeri tingkat atas, kamera antik dan projektor lama|楼上展厅、老式相机、早期投影设备
+batik-painting-museum|Local batik paintings and the fine edges of wax-resist dyeing|Lukisan batik tempatan dan garis halus hasil rintang lilin|本地蜡染画作、蜡防染留下的细线
+teochew-puppet-opera-house|Puppet joints, headpieces and opera costume|Sendi boneka, hiasan kepala dan kostum opera|木偶关节、人物头饰、戏服
+kapitan-keling-mosque|White dome, arches and freestanding minaret|Kubah putih, gerbang dan menara bebas|白色穹顶、拱廊、独立宣礼塔
+han-jiang-ancestral-temple|Painted doors, carved timber and the hall’s central axis|Pintu bercat, kayu berukir dan paksi tengah dewan|彩绘大门、室内木雕、中轴视线
+little-india|Market Street shopfronts, covered walkways and Queen Street temple|Muka kedai Lebuh Pasar, kaki lima berbumbung dan kuil Lebuh Queen|市场街店面、五脚基、皇后街兴都庙
+sri-maha-mariamman-temple|Tiered entrance tower and painted sculptures|Menara pintu bertingkat dan arca berwarna|分层门塔、彩色神像
+kuan-yin-temple|Incense in the forecourt, offering areas and roof ridge|Colok di halaman, ruang persembahan dan rabung bumbung|前院香炉、供奉空间、内殿屋脊
+st-georges-church|Columned portico, steeple and church grounds|Anjung bertiang, menara dan perkarangan gereja|柱式门廊、细尖塔、教堂前地
+church-of-assumption|Twin towers and symmetrical entrance|Dua menara dan pintu masuk simetri|对称双塔、中央入口
+pinang-peranakan-mansion|Carved screens, furnished rooms and the central courtyard|Panel ukiran, bilik berperabot dan halaman tengah|雕花隔扇、陈设房间、中央庭院
+wonderfood-museum|Large food models and the details of local dishes|Model makanan besar dan perincian hidangan tempatan|放大食物模型、槟城料理细节
+penang-3d-trick-art-museum|Marked camera positions, painted sets and interactive illusions|Titik kamera bertanda, set bercat dan ilusi interaktif|标记机位、绘画布景、互动错视效果
+penang-ferry-museum|Retired ferry, vehicle deck and exhibits on the crossing|Feri bersara, dek kenderaan dan pameran lintasan|退役船身、车辆甲板、海峡渡运展陈
+tanjung-city-marina|Former Church Street Pier and adjacent ferry infrastructure|Bekas Jeti Church Street dan kemudahan feri bersebelahan|原教堂街码头、相邻渡运设施
+fort-cornwallis|Brick walls, projecting corners and the old coastal position|Tembok bata, penjuru menonjol dan kedudukan pesisir lama|砖砌城墙、外凸堡角、旧海防位置
+victoria-clock-tower|Clock faces and slender shaft beside the port junction|Muka jam dan batang menara langsing di simpang pelabuhan|钟面、修长塔身、港区道路交会点
+esplanade|Open field, seawall and the two civic halls|Padang terbuka, tembok laut dan dua dewan sivik|开阔草场、海堤、两座市政建筑
+penang-city-hall|Long civic façade facing the field|Muka bangunan sivik yang panjang dan menghadap padang|面向草地的长立面、成列市政办公窗格
+penang-town-hall|Deep veranda and views from the public field|Anjung dalam dan pandangan dari padang awam|深门廊、从公共草场看大会堂外观
+penang-state-assembly|Former police court frontage and the civic streetscape|Muka bekas mahkamah polis dan deretan bangunan sivik|旧警察法庭立面、莱特街市政建筑群
+thai-pak-koong-king-street|Fu De Ci plaque, shaded doorway and timberwork|Papan nama Fu De Ci, pintu teduh dan kerja kayu|福德祠匾额、遮荫入口、木作细节
+blue-mansion|Indigo frontage, internal courtyards and guided heritage visit|Muka bangunan nila, halaman dalaman dan lawatan warisan berpandu|靛蓝立面、内部庭院、遗产导览
+protestant-cemetery|Historic headstones, recorded names and mature planting|Nisan bersejarah, catatan nama dan tumbuhan matang|历史墓碑、碑刻姓名、墓园树荫
+campbell-street-market|Brick entrance arch and rows of trading stalls|Gerbang bata dan deretan gerai niaga|砖砌入口拱门、成排交易摊档
+ghost-museum|Themed rooms, lighting and regional folklore characters|Bilik bertema, pencahayaan dan watak cerita rakyat serantau|主题展室、灯光布景、区域民间传说角色
+tech-dome-penang|Geodesic dome, optics and hands-on robotics exhibits|Kubah geodesik, optik dan pameran robotik interaktif|测地圆顶、光学、互动机器人展项
